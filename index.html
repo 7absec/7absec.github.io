@@ -1,313 +1,226 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aaftab Khan | AI & Security Portfolio</title>
-    <meta
-      name="description"
-      content="Portfolio of Aaftab Khan, AI Business Solution Architect and Security Consultant focused on secure agentic AI, cloud security, and offensive security."
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="scroll-progress" aria-hidden="true"></div>
-    <div class="page-shell">
-      <header class="hero" id="home">
-        <nav class="top-nav">
-          <a class="brand" href="#home">Aaftab Khan</a>
-          <div class="nav-links">
-            <a href="#about">About</a>
-            <a href="#experience">Experience</a>
-            <a href="#expertise">Expertise</a>
-            <a href="#contact">Contact</a>
-          </div>
-        </nav>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>7absec · Cybersecurity Consultant Portfolio</title>
+  <meta name="description" content="Portfolio of 7absec: cybersecurity consultant covering offensive security, identity, cloud and AI security. Experience, 30+ certifications, publications and awards." />
+  <!-- AI opt-out: no training / AI reuse (honoured by bots that support these signals) -->
+  <meta name="robots" content="index, follow, noai, noimageai" />
+  <meta name="googlebot" content="index, follow" />
+  <meta name="theme-color" content="#eef0f6" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#07080d" media="(prefers-color-scheme: dark)" />
+  <script>try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <meta property="og:title" content="7absec · Cybersecurity Portfolio" />
+  <meta property="og:description" content="Offensive security, identity & AI security: experience, certifications, publications and awards." />
+  <meta property="og:url" content="https://7absec.github.io/" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/img/logo.svg" />
+  <meta property="og:image" content="https://7absec.github.io/assets/img/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-        <section class="hero-content">
-          <div class="hero-copy">
-            <div class="hero-kicker">
-              <span class="hero-chip">AI SECURITY</span>
-              <span class="hero-chip hero-chip-alt">PORTFOLIO</span>
-            </div>
-            <p class="eyebrow">AI Business Solution Architect • Security Consultant • Maharashtra, India</p>
-            <h1>Building secure, autonomous AI systems that are ready for enterprise reality.</h1>
-            <p class="lead">
-              I design purposeful AI solutions and harden them with a security-first mindset — blending agentic AI strategy, cloud defense, and offensive security to help organizations move faster with confidence.
-            </p>
-            <div class="hero-actions">
-              <a class="btn primary" href="CV_Aaftab-Khan_June.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
-              <a class="btn secondary" href="https://www.linkedin.com/in/7absec/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
-              <a class="btn ghost" href="https://www.credly.com/users/7absec/badges/credly" target="_blank" rel="noopener noreferrer">View Credly Badges</a>
-            </div>
-            <ul class="hero-highlights">
-              <li>Agentic AI & enterprise AI architecture</li>
-              <li>GenAI & LLM threat modeling</li>
-              <li>Cloud, API and mobile security assessments</li>
-            </ul>
-          </div>
+  <!-- Mobile top bar -->
+  <header class="topbar glass">
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="topbar-brand" href="#home" aria-label="7absec, back to top">
+      <img class="logo-mark sm" src="assets/img/logo.svg" alt="" width="30" height="30" />
+      <span class="wordmark">7ab<b>sec</b></span>
+    </a>
+  </header>
 
-          <aside class="hero-card">
-            <div class="badge">Security-first AI</div>
-            <h3>Trusted to design, defend, and deploy AI responsibly.</h3>
-            <div class="stats">
-              <div>
-                <strong>60+</strong>
-                <span>Critical vulnerabilities uncovered</span>
-              </div>
-              <div>
-                <strong>85%</strong>
-                <span>Remediation rate achieved</span>
-              </div>
-              <div>
-                <strong>5+</strong>
-                <span>Years across security and consulting</span>
-              </div>
-            </div>
-          </aside>
-        </section>
+  <!-- Sidebar -->
+  <aside class="sidebar glass" id="sidebar" aria-label="Primary">
+    <a class="brand" href="#home" aria-label="7absec, back to top">
+      <img class="logo-mark" src="assets/img/logo.svg" alt="" width="40" height="40" />
+      <div>
+        <div class="wordmark">7ab<b>sec</b></div>
+        <div class="brand-sub" data-bind="name"></div>
+      </div>
+    </a>
+
+    <div class="status-pill"><span class="dot"></span><span data-bind="title"></span></div>
+
+    <nav class="nav" id="nav">
+      <span class="nav-indicator" aria-hidden="true"></span>
+      <!-- injected -->
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="side-socials" id="sideSocials"></div>
+      <div class="side-row">
+        <div class="credits">
+          <span class="copyright">© <span id="year"></span> 7absec</span>
+          <a class="made-by" href="https://claude.ai" target="_blank" rel="noopener">Created by Claude AI</a>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="i-moon"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <span id="themeLabel">Dark</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <main id="main" class="main">
+    <!-- HOME -->
+    <section id="home" class="section hero">
+      <div class="hero-grid">
+        <div class="glass card hero-card reveal">
+          <p class="eyebrow mono">// hello, world</p>
+          <h1 class="hero-title">Hi, I'm <span class="grad" data-bind="name"></span></h1>
+          <p class="hero-role"><span data-bind="title"></span> <span class="sep">·</span> <span class="typed mono" id="typed" aria-live="polite"></span></p>
+          <p class="hero-about" data-bind="about"></p>
+          <div class="chips" id="focusChips"></div>
+          <div class="cta-row">
+            <a href="#experience" class="btn btn-primary">View my journey</a>
+            <a href="#connect" class="btn btn-ghost">Connect</a>
+          </div>
+        </div>
+
+        <div class="glass card terminal reveal" aria-label="Profile summary">
+          <div class="term-bar"><i></i><i></i><i></i><span class="mono">~/7absec</span></div>
+          <pre class="mono term-body" id="terminal"></pre>
+        </div>
+      </div>
+
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section">
+      <header class="section-head reveal">
+        <p class="eyebrow mono">01 / experience</p>
+        <h2>Career thread</h2>
+        <p class="section-sub">From remote analyst to enterprise consulting. Read from the bottom up to follow the progression.</p>
+      </header>
+      <ol class="thread" id="expThread"></ol>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="section">
+      <header class="section-head reveal">
+        <p class="eyebrow mono">02 / education</p>
+        <h2>Qualifications</h2>
+        <p class="section-sub">From school foundations to a postgraduate degree.</p>
+      </header>
+      <ol class="thread" id="eduThread"></ol>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications" class="section">
+      <header class="section-head reveal">
+        <p class="eyebrow mono">03 / certifications</p>
+        <h2>Certifications</h2>
+        <p class="section-sub">Grouped by year, oldest at the bottom. Filter by category or search.</p>
       </header>
 
-      <main>
-        <section class="section" id="about">
-          <div class="section-heading">
-            <p class="eyebrow">Professional overview</p>
-            <h2>Strategic AI architecture with an offensive security mindset.</h2>
-          </div>
+      <div class="glass card cert-toolbar reveal">
+        <div class="cat-bar" id="catBar" aria-hidden="true"></div>
+        <div class="filters" id="certFilters" role="group" aria-label="Filter certifications by category"></div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="certSearch" type="search" placeholder="Search certifications or issuers…" aria-label="Search certifications" />
+        </label>
+      </div>
+      <p class="result-count mono" id="certCount" aria-live="polite"></p>
+      <ol class="thread thread-years" id="certThread"></ol>
 
-          <div class="grid about-grid">
-            <article class="card feature-card">
-              <h3>Who I am</h3>
-              <p>
-                I am an accomplished AI Business Solution Architect and Security Consultant based in Maharashtra, India, with a rare mix of enterprise AI delivery and deep security expertise.
-              </p>
-              <p>
-                My work spans secure autonomous AI workflows, cloud and identity hardening, and hands-on offensive security assessments for modern digital environments.
-              </p>
-            </article>
+      <div class="subsection">
+        <header class="sub-head reveal">
+          <h3>Other career certifications</h3>
+          <p class="section-sub">Credentials outside cybersecurity.</p>
+        </header>
+        <div class="other-grid" id="otherCerts"></div>
+      </div>
+    </section>
 
-            <article class="card">
-              <h3>Core strengths</h3>
-              <ul class="check-list">
-                <li>Designing secure agentic AI systems using Microsoft and Google AI ecosystems</li>
-                <li>Threat modeling GenAI pipelines and defending against OWASP Top 10 for LLMs</li>
-                <li>Conducting cloud, API, mobile, and web penetration testing</li>
-                <li>Translating technical findings into business-ready recommendations</li>
-              </ul>
-            </article>
-          </div>
-        </section>
+    <!-- PUBLICATIONS -->
+    <section id="publications" class="section">
+      <header class="section-head reveal">
+        <p class="eyebrow mono">04 / publications</p>
+        <h2>Research &amp; publications</h2>
+        <p class="section-sub">Peer-reviewed work on security, governance and machine learning.</p>
+      </header>
+      <ol class="thread" id="pubThread"></ol>
+    </section>
 
-        <section class="section" id="education">
-          <div class="section-heading">
-            <p class="eyebrow">Education</p>
-            <h2>Academic training that strengthens both technical depth and strategic decision-making.</h2>
-          </div>
+    <!-- AWARDS -->
+    <section id="awards" class="section">
+      <header class="section-head reveal">
+        <p class="eyebrow mono">05 / awards</p>
+        <h2>Awards &amp; achievements</h2>
+        <p class="section-sub">Recognition from school through KPMG.</p>
+      </header>
+      <div class="filters small" id="awardFilters" role="group" aria-label="Filter awards"></div>
+      <ol class="thread" id="awardThread"></ol>
+    </section>
 
-          <div class="timeline">
-            <article class="card timeline-item">
-              <div class="timeline-meta">Jan 2024 — Jan 2026</div>
-              <h3>Master of Business Administration (MBA), Data Science — Amity University Online</h3>
-              <p>
-                Focused on Data Engineering, Analytics, Decision Making, Business Intelligence, and Statistical Analysis. Balanced graduate study with a full-time senior consulting role while building a strong foundation in data-driven analysis and strategic decision-making for security strategy.
-              </p>
-            </article>
+    <!-- VOLUNTEERING -->
+    <section id="volunteering" class="section">
+      <header class="section-head reveal">
+        <p class="eyebrow mono">06 / volunteering</p>
+        <h2>Community</h2>
+        <p class="section-sub">Building and giving back to security communities.</p>
+      </header>
+      <ol class="thread" id="volThread"></ol>
+    </section>
 
-            <article class="card timeline-item">
-              <div class="timeline-meta">Aug 2019 — Jul 2023</div>
-              <h3>Bachelor of Engineering (BE), Computer Engineering — University of Mumbai</h3>
-              <p>
-                Focused on Cybersecurity, Networking, Operating Systems, Secure Coding, and Information Security. Active in GDSC AIKTC and co-founded/presided over the Ethical Hackers Club.
-              </p>
-            </article>
-          </div>
-        </section>
+    <!-- CONNECT -->
+    <section id="connect" class="section">
+      <header class="section-head reveal">
+        <p class="eyebrow mono">07 / connect</p>
+        <h2>Find me online</h2>
+        <p class="section-sub">Same handle everywhere: <span class="mono hl">@7absec</span></p>
+      </header>
+      <div id="connectGroups" class="connect-groups"></div>
+    </section>
 
-        <section class="section" id="experience">
-          <div class="section-heading">
-            <p class="eyebrow">Experience</p>
-            <h2>Enterprise consulting experience across AI, cloud, and security.</h2>
-          </div>
+    <!-- LIVE THREAT-INTEL FEED (right rail, desktop only) -->
+    <aside class="webrail glass" id="intel" aria-labelledby="railTitle">
+      <div class="rail-head">
+        <div>
+          <p class="eyebrow mono">// threat intel</p>
+          <h3 id="railTitle">Live security feed</h3>
+        </div>
+        <div class="rail-actions">
+          <span class="live-badge mono"><span class="dot"></span>LIVE</span>
+          <button class="rail-hide" id="railToggle" aria-controls="intel" aria-expanded="true" aria-label="Hide security feed" title="Hide panel">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="rail-tabs" role="tablist" aria-label="Feed">
+        <button role="tab" class="rail-tab" data-feed="kev" aria-selected="true" aria-controls="feedBody">Zero-days</button>
+        <button role="tab" class="rail-tab" data-feed="cve" aria-selected="false" aria-controls="feedBody">CVEs</button>
+        <button role="tab" class="rail-tab" data-feed="leaks" aria-selected="false" aria-controls="feedBody">Leaks</button>
+        <button role="tab" class="rail-tab" data-feed="news" aria-selected="false" aria-controls="feedBody">News</button>
+      </div>
+      <p class="rail-desc" id="feedDesc"></p>
+      <div class="rail-body" id="feedBody" role="tabpanel" aria-live="polite"></div>
+      <div class="rail-foot mono" id="feedFoot"></div>
+    </aside>
+    <button class="rail-open glass" id="railOpen" aria-controls="intel" aria-expanded="true" aria-label="Show security feed" title="Show live security feed">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+      <span class="mono">Threat intel</span>
+    </button>
 
-          <div class="timeline">
-            <article class="card timeline-item">
-              <div class="timeline-meta">Nov 2023 — Present</div>
-              <h3>Offensive Security Consultant — KPMG India</h3>
-              <p>
-                Leading enterprise penetration tests across cloud, mobile, API, and GenAI-enabled systems. Delivered executive-level findings to leadership and helped drive remediation for critical vulnerabilities.
-              </p>
-            </article>
+    <footer class="footer">
+      <div class="wordart reveal" id="wordart" aria-hidden="true"></div>
+    </footer>
+  </main>
 
-            <article class="card timeline-item">
-              <div class="timeline-meta">Apr 2022 — Oct 2022</div>
-              <h3>Offensive Security Analyst — MapleCloud Technologies</h3>
-              <p>
-                Conducted API and mobile security assessments, achieved strong implementation rates, and mentored junior analysts while strengthening secure engineering practices.
-              </p>
-            </article>
-
-            <article class="card timeline-item">
-              <div class="timeline-meta">Sep 2020 — Mar 2022</div>
-              <h3>Information Security Analyst — CyberSmithSECURE</h3>
-              <p>
-                Delivered web and API assessments, improved remediation timelines, and supported secure SDLC adoption across client engagements.
-              </p>
-            </article>
-          </div>
-        </section>
-
-        <section class="section" id="expertise">
-          <div class="section-heading">
-            <p class="eyebrow">Focus areas</p>
-            <h2>AI and security capabilities designed for modern organizations.</h2>
-          </div>
-
-          <div class="grid cards-grid">
-            <article class="card">
-              <h3>Agentic AI & Solution Architecture</h3>
-              <p>Designing secure autonomous AI workflows using Microsoft Agentic AI and Google Gemini Enterprise frameworks.</p>
-            </article>
-            <article class="card">
-              <h3>AI & Cloud Security</h3>
-              <p>Threat modeling GenAI pipelines, securing IAM boundaries, and protecting cloud-native environments from emerging risks.</p>
-            </article>
-            <article class="card">
-              <h3>Offensive Security & VAPT</h3>
-              <p>Comprehensive penetration testing for web, API, mobile, and cloud systems with a focus on actionable risk reduction.</p>
-            </article>
-            <article class="card">
-              <h3>Leadership & Communication</h3>
-              <p>Translating complex security and AI findings into executive-ready insights and practical implementation plans.</p>
-            </article>
-          </div>
-        </section>
-
-        <section class="section" id="certifications">
-          <div class="section-heading">
-            <p class="eyebrow">Credentials</p>
-            <h2>Certified across AI, cloud, and offensive security domains.</h2>
-          </div>
-
-          <div class="grid badges-grid">
-            <div class="badge-card">Google Cloud • Gemini Enterprise Deployment</div>
-            <div class="badge-card">Anthropic • Claude Certified Architect</div>
-            <div class="badge-card">Microsoft • Azure AI Apps & Agents Developer</div>
-            <div class="badge-card">Microsoft • Identity and Access Administrator Associate</div>
-            <div class="badge-card">CRTP • Red Team Professional</div>
-            <div class="badge-card">CBFRPro • Binary Fuzzing & Reversing</div>
-            <div class="badge-card">C-APIPen • API Pentester</div>
-          </div>
-        </section>
-
-        <section class="section" id="impact">
-          <div class="section-heading">
-            <p class="eyebrow">Research & recognition</p>
-            <h2>Recognized for impact, research, and community leadership.</h2>
-          </div>
-
-          <div class="grid about-grid">
-            <article class="card">
-              <h3>Publications</h3>
-              <ul class="check-list">
-                <li>ML-Based Phishing Website Detection Using Domain Name Features</li>
-                <li>Research on leveraging Blockchain for IT Governance</li>
-              </ul>
-            </article>
-            <article class="card">
-              <h3>Honors & leadership</h3>
-              <ul class="check-list">
-                <li>Cyber Guardian recognition at KPMG India</li>
-                <li>Co-founder and President of the Ethical Hackers Club at the University of Mumbai</li>
-                <li>Cybercrime First Responder with ISAC since 2023</li>
-              </ul>
-            </article>
-          </div>
-        </section>
-
-        <section class="section" id="skills">
-          <div class="section-heading">
-            <p class="eyebrow">Skills</p>
-            <h2>Deep technical expertise at the intersection of AI architecture and offensive security.</h2>
-          </div>
-
-          <div class="grid cards-grid">
-            <article class="card">
-              <h3>AI Security</h3>
-              <p>Threat modeling GenAI pipelines, OWASP Top 10 for LLMs, and secure architecture for agentic AI systems.</p>
-            </article>
-            <article class="card">
-              <h3>Cybersecurity Consulting</h3>
-              <p>Strategic risk management, security advisory, and executive-ready remediation planning for complex environments.</p>
-            </article>
-            <article class="card">
-              <h3>Penetration Testing</h3>
-              <p>VAPT across cloud platforms including AWS, Azure, and GCP, along with web, API, and mobile assessments.</p>
-            </article>
-            <article class="card">
-              <h3>Identity & Access</h3>
-              <p>IAM infrastructure design, access governance, and hardening of identity boundaries in modern systems.</p>
-            </article>
-          </div>
-        </section>
-
-        <section class="section" id="projects">
-          <div class="section-heading">
-            <p class="eyebrow">Projects</p>
-            <h2>Selected work at the intersection of security, AI, and impact.</h2>
-          </div>
-
-          <div class="grid cards-grid">
-            <article class="card">
-              <div class="timeline-meta">Sep 2025</div>
-              <h3>AndroidNativeScanner</h3>
-              <p>A specialized mobile security tool associated with KPMG India that extracts strings and scans for sensitive data, API keys, tokens, CTF flags, base64-encoded secrets, and JNI methods, supporting custom regex searches.</p>
-            </article>
-            <article class="card">
-              <div class="timeline-meta">Jul 2025</div>
-              <h3>Frida_install</h3>
-              <p>A PowerShell automation tool developed to streamline mobile assessment workflows by installing and configuring the Frida client-server setup on rooted Android devices.</p>
-            </article>
-          </div>
-        </section>
-
-        <section class="section" id="causes">
-          <div class="section-heading">
-            <p class="eyebrow">Causes</p>
-            <h2>Actively supporting community impact through technology, education, and humanitarian work.</h2>
-          </div>
-
-          <div class="card">
-            <div class="chip-list">
-              <span class="chip">Science and Technology</span>
-              <span class="chip">Disaster and Humanitarian Relief</span>
-              <span class="chip">Education</span>
-              <span class="chip">Human Rights</span>
-              <span class="chip">Children</span>
-              <span class="chip">Health</span>
-              <span class="chip">Environment</span>
-              <span class="chip">Social Services</span>
-            </div>
-          </div>
-        </section>
-
-        <section class="section cta-section" id="contact">
-          <div class="card cta-card">
-            <p class="eyebrow">Let’s connect</p>
-            <h2>Ready to build secure AI systems or strengthen your security posture?</h2>
-            <p>Explore the CV, credentials, and professional profile through the links below.</p>
-            <div class="hero-actions">
-              <a class="btn primary" href="CV_Aaftab-Khan_June.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
-              <a class="btn secondary" href="https://www.linkedin.com/in/7absec/" target="_blank" rel="noopener noreferrer">Open LinkedIn</a>
-              <a class="btn ghost" href="https://www.credly.com/users/7absec/badges/credly" target="_blank" rel="noopener noreferrer">Open Credly</a>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer class="site-footer">
-        <p>© 2026 Aaftab Khan. All rights reserved.</p>
-      </footer>
-    </div>
-    <script src="script.js"></script>
-  </body>
+  <script src="assets/js/protect.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
 </html>

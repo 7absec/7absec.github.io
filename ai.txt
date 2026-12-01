@@ -1,0 +1,11 @@
+# ai.txt: AI usage policy for 7absec.github.io
+# The content of this site (text, images, logo, code) may NOT be used to train,
+# fine-tune, or ground AI / machine-learning models, or be reproduced by AI tools.
+
+User-Agent: *
+Disallow: /
+Disallow: *.html
+Disallow: *.js
+Disallow: *.css
+Disallow: *.json
+Disallow: *.svg
