@@ -610,6 +610,33 @@
   sections.forEach((s) => s.querySelector("h1, h2")?.setAttribute("tabindex", "-1"));
   route();
 
+  /* ---------- Unique visitor counter (Abacus: free, no account, CORS-enabled) ----------
+     Each browser is counted ONCE, ever (remembered in localStorage), so refreshes
+     and return visits don't add to it. Only the live site counts; local copies
+     skip it. Hidden if the service can't be reached. */
+  (async () => {
+    const API = "https://abacus.jasoncameron.dev", KEY = "7absec-github-io/unique-visitors";
+    const live = location.hostname === "7absec.github.io";
+    if (!live) return; // local/test copies neither count nor show visitors
+    let counted = false;
+    try { counted = localStorage.getItem("uniqueVisitorCounted") === "1"; } catch {}
+    const mode = counted ? "get" : "hit";
+    try {
+      const r = await fetch(`${API}/${mode}/${KEY}`, { cache: "no-store" });
+      if (!r.ok) return;
+      const { value } = await r.json();
+      if (!Number.isFinite(value)) return;
+      if (mode === "hit") { try { localStorage.setItem("uniqueVisitorCounted", "1"); } catch {} }
+      const label = `${value.toLocaleString("en-IN")} unique visitors`;
+      $$(".visits").forEach((el) => {
+        el.querySelector(".visit-count").textContent = value.toLocaleString("en-IN");
+        el.title = label;
+        el.setAttribute("aria-label", label);
+        el.hidden = false;
+      });
+    } catch { /* service unreachable: keep hidden */ }
+  })();
+
   /* ---------- Mobile drawer ---------- */
   const sidebar = $("#sidebar"), scrim = $("#scrim"), menuBtn = $("#menuBtn");
   const toggleMenu = (open) => {
