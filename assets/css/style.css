@@ -254,6 +254,12 @@ img, svg, a { -webkit-user-drag: none; }
 .hero-role .sep { opacity: .6; margin: 0 4px; }
 .typed { color: #a7f3d0; font-weight: 500; font-size: .92rem; }
 .typed::after { content: "▍"; animation: blink 1s steps(1) infinite; margin-left: 1px; }
+/* small screens: the rotating phrase gets its own fixed-height line, so it never
+   wraps mid-phrase and the page below doesn't jump while it types */
+@media (max-width: 600px) {
+  .hero-role .sep { display: none; }
+  .hero-role .typed { display: block; white-space: nowrap; overflow: hidden; text-overflow: clip; min-height: 1.5em; margin-top: 2px; }
+}
 @keyframes blink { 50% { opacity: 0; } }
 .hero-about { color: rgba(255, 255, 255, .85); max-width: 64ch; margin: 0 0 18px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
