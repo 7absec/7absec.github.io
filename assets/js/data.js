@@ -18,6 +18,7 @@ window.PORTFOLIO = {
     links: [
       { label: "LinkedIn",  url: "https://www.linkedin.com/in/7absec",  icon: "linkedin",  group: "professional" },
       { label: "GitHub",    url: "https://github.com/7absec",           icon: "github",    group: "professional" },
+      { label: "Amazon Author", url: "https://www.amazon.com/stores/author/B0HPXFSPXR", icon: "amazon", group: "professional", handle: "Author page · Amazon" },
       { label: "HackerOne", url: "https://hackerone.com/7absec",        icon: "hackerone", group: "security" },
       { label: "TryHackMe", url: "https://tryhackme.com/p/7absec",      icon: "tryhackme", group: "security" },
       { label: "YouTube",   url: "https://www.youtube.com/@7absec",     icon: "youtube",   group: "social" },
@@ -30,7 +31,7 @@ window.PORTFOLIO = {
   experience: [
     {
       id: "kpmg",
-      company: "KPMG Assurance and Consulting Services LLP",
+      company: "KPMG Assurance and Consulting Services LLP", short: "KPMG",
       location: "Mumbai, Maharashtra · Onsite",
       roles: [
         { title: "Consultant",           start: "2026-04", end: null },
@@ -39,12 +40,12 @@ window.PORTFOLIO = {
       ]
     },
     {
-      company: "MapleCloud Technologies",
+      company: "MapleCloud Technologies", short: "MCT",
       location: "Navi Mumbai, Maharashtra · Hybrid",
       roles: [{ title: "Cybersecurity Analyst", start: "2022-03", end: "2022-10" }]
     },
     {
-      company: "CyberSmithSECURE Pvt. Ltd.",
+      company: "CyberSmithSECURE Pvt. Ltd.", short: "CSS",
       location: "Mumbai, Maharashtra · Remote",
       roles: [{ title: "Information Security Analyst", start: "2020-09", end: "2022-03" }]
     }
@@ -109,28 +110,62 @@ window.PORTFOLIO = {
     foundation: { label: "Foundations", color: "#f6c453" }
   },
 
+  /* Books (self-published). Every book shows an AI-assistance disclosure.
+     Fields: title (required), subtitle, date "YYYY-MM-DD", formats ["Kindle","Paperback"],
+     url (Amazon/store link), cover (image URL or assets/img/... path), description,
+     ai (optional custom disclosure text; defaults to aiDisclosure below). */
+  aiDisclosure: "Written with AI assistance. Drafted with AI tools, then reviewed, edited and fact-checked by the author.",
+  books: [
+    // { title: "Book title", subtitle: "", date: "2026-11-01", formats: ["Kindle", "Paperback"],
+    //   url: "https://www.amazon.com/dp/XXXXXXXXXX", cover: "", description: "" }
+  ],
+
   publications: [
     { title: "ML-Based Phishing Website Detection Using Domain Name Features", journal: "International Journal of Computer Techniques (IJCT)", date: "2025-10-28" },
     { title: "Leveraging Blockchain Technology for Enhanced IT Governance and Compliance Management", journal: "International Journal for Research in Applied Science and Engineering Technology (IJRASET)", date: "2024-05-31" },
     { title: "Didactic Solutions: A Service-based Application for Corporate Training Program and eLearning Modality", journal: "International Journal of Science & Engineering Development Research (IJSDR)", date: "2023-04-16" }
   ],
 
-  /* kind: award | achievement
+  /* category: professional | academic   kind: award | achievement
      assoc: id of the experience/education entry it is associated with
      (kpmg | aiktc | ses-college | ses-school | amity). Omit if none. */
   awards: [
-    { title: "Cyber Guardian", issuer: "KPMG", date: "2026-03", kind: "award", assoc: "kpmg" },
-    { title: "SPOT Award", issuer: "KPMG", date: "2025-09", kind: "award", assoc: "kpmg" },
-    { title: "1st Runner-Up, Web Solving", issuer: "Anjuman-I-Islam's Kalsekar Technical Campus, Panvel", date: "2023-03", kind: "award", assoc: "aiktc" },
-    { title: "2nd Rank in HSC", issuer: "S.E.S. Jr. College, Kalamboli", date: "2019-05", kind: "achievement", assoc: "ses-college" },
-    { title: "Scholarship for Higher Education (INSPIRE Scheme)", issuer: "Department of Science & Technology, Govt. of India", date: "2019-05", kind: "achievement" },
-    { title: "Certificate of Appreciation for Educational Excellence", issuer: "Rotary Club of Kalamboli", date: "2017-07", kind: "award", assoc: "ses-school" },
-    { title: "Certificate of Appreciation for Educational Excellence", issuer: "Balwant Phalke Natyagrah, Panvel", date: "2017-07", kind: "award", assoc: "ses-school" },
-    { title: "1st Rank in SSC", issuer: "S.E.S. High School, Kalamboli", date: "2017-06", kind: "achievement", assoc: "ses-school" },
-    { title: "Certificate of Appreciation, RSP", issuer: "Traffic Safety Force and Civil Defense, Nagpur", date: "2017-03", kind: "award", assoc: "ses-school" },
-    { title: "Intermediate Grade Drawing Examination", issuer: "Govt. of Maharashtra Drawing Grade Examinations", date: "2016-09", kind: "award", assoc: "ses-school" },
-    { title: "Certificate of Appreciation, RSP", issuer: "Traffic Safety Force and Civil Defense, Navi Mumbai", date: "2014-02", kind: "award", assoc: "ses-school" },
-    { title: "2nd Prize, Slogan Writing on Traffic Rules", issuer: "Navi Mumbai Police Headquarters", date: "2014-02", kind: "award", assoc: "ses-school" }
+    { title: "Cyber Guardian", issuer: "KPMG", date: "2026-03", category: "professional", kind: "award", assoc: "kpmg" },
+    { title: "SPOT Award", issuer: "KPMG", date: "2025-09", category: "professional", kind: "award", assoc: "kpmg" },
+    { title: "1st Runner-Up, Web Solving", issuer: "Anjuman-I-Islam's Kalsekar Technical Campus, Panvel", date: "2023-03", category: "academic", kind: "award", assoc: "aiktc" },
+    { title: "2nd Rank in HSC", issuer: "S.E.S. Jr. College, Kalamboli", date: "2019-05", category: "academic", kind: "achievement", assoc: "ses-college" },
+    { title: "Scholarship for Higher Education (INSPIRE Scheme)", issuer: "Department of Science & Technology, Govt. of India", date: "2019-05", category: "academic", kind: "achievement" },
+    { title: "Certificate of Appreciation for Educational Excellence", issuer: "Rotary Club of Kalamboli", date: "2017-07", category: "academic", kind: "award", assoc: "ses-school" },
+    { title: "Certificate of Appreciation for Educational Excellence", issuer: "Balwant Phalke Natyagrah, Panvel", date: "2017-07", category: "academic", kind: "award", assoc: "ses-school" },
+    { title: "1st Rank in SSC", issuer: "S.E.S. High School, Kalamboli", date: "2017-06", category: "academic", kind: "achievement", assoc: "ses-school" },
+    { title: "Certificate of Appreciation, RSP", issuer: "Traffic Safety Force and Civil Defense, Nagpur", date: "2017-03", category: "academic", kind: "award", assoc: "ses-school" },
+    { title: "Intermediate Grade Drawing Examination", issuer: "Govt. of Maharashtra Drawing Grade Examinations", date: "2016-09", category: "academic", kind: "award", assoc: "ses-school" },
+    { title: "Certificate of Appreciation, RSP", issuer: "Traffic Safety Force and Civil Defense, Navi Mumbai", date: "2014-02", category: "academic", kind: "award", assoc: "ses-school" },
+    { title: "2nd Prize, Slogan Writing on Traffic Rules", issuer: "Navi Mumbai Police Headquarters", date: "2014-02", category: "academic", kind: "award", assoc: "ses-school" }
+  ],
+
+  /* Extra-curriculars: drafted from the GitHub profile + Excel sheets; edit freely.
+     icon: book | github | hackerone | tryhackme | youtube | dumbbell | palette | star
+     status (optional) shows a badge, link (optional) adds a button. */
+  extracurriculars: [
+    {
+      title: "Open-source security tools", kind: "Open source", icon: "github",
+      text: "Builds and shares mobile and AI security tooling: Frida-Install, Pushcrt, AndroidNativeScanner, intent-hijack-demo and llm-chain-goat, a deliberately vulnerable LLM playground with chained flaws.",
+      tags: ["Android", "Frida", "LLM security"],
+      link: { label: "GitHub", url: "https://github.com/7absec" }
+    },
+    {
+      title: "Bug bounty & CTFs", kind: "Hacking", icon: "hackerone",
+      text: "Security researcher on HackerOne, with ongoing hands-on practice on TryHackMe labs and capture-the-flag challenges.",
+      tags: ["Web", "API", "Mobile"],
+      link: { label: "HackerOne", url: "https://hackerone.com/7absec" }
+    },
+    {
+      title: "Autoreels", kind: "Content creation", icon: "youtube",
+      text: "A faceless cartoon YouTube channel that runs itself: scripting, voices, stickman animation, SEO, scheduled uploads and an analytics learning loop, all with local AI.",
+      tags: ["Automation", "Local AI", "YouTube"],
+      link: { label: "Project", url: "https://github.com/7absec/Autoreels" }
+    }
   ],
 
   volunteering: [

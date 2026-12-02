@@ -10,7 +10,7 @@
   <meta name="googlebot" content="index, follow" />
   <meta name="theme-color" content="#eef0f6" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#07080d" media="(prefers-color-scheme: dark)" />
-  <script>try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <script>document.documentElement.classList.add('js'); try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
   <meta property="og:title" content="7absec · Cybersecurity Portfolio" />
   <meta property="og:description" content="Offensive security, identity & AI security: experience, certifications, publications and awards." />
   <meta property="og:url" content="https://7absec.github.io/" />
@@ -20,8 +20,8 @@
   <meta property="og:image" content="https://7absec.github.io/assets/img/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css?v=14" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -121,9 +121,24 @@
       <header class="section-head reveal">
         <p class="eyebrow mono">03 / certifications</p>
         <h2>Certifications</h2>
-        <p class="section-sub">Grouped by year, oldest at the bottom. Filter by category or search.</p>
+        <p class="section-sub">Verified digital badges, plus every certification grouped by year (oldest at the bottom).</p>
       </header>
 
+      <!-- Credly badge wall (data: assets/js/badges.js, refreshed daily) -->
+      <div class="badge-wall glass card reveal" id="badgeWall">
+        <div class="bw-head">
+          <div>
+            <h3>Verified badges</h3>
+            <p class="bw-sub" id="bwSub"></p>
+          </div>
+          <a class="link-chip" id="bwProfile" target="_blank" rel="noopener">View on Credly ↗</a>
+        </div>
+        <div class="filters small" id="badgeFilters" role="group" aria-label="Filter badges by issuer"></div>
+        <div class="badge-grid" id="badgeGrid"></div>
+        <button class="bw-more" id="bwMore" type="button" hidden></button>
+      </div>
+
+      <h3 class="sub-title reveal">All certifications</h3>
       <div class="glass card cert-toolbar reveal">
         <div class="cat-bar" id="catBar" aria-hidden="true"></div>
         <div class="filters" id="certFilters" role="group" aria-label="Filter certifications by category"></div>
@@ -149,8 +164,14 @@
       <header class="section-head reveal">
         <p class="eyebrow mono">04 / publications</p>
         <h2>Research &amp; publications</h2>
-        <p class="section-sub">Peer-reviewed work on security, governance and machine learning.</p>
+        <p class="section-sub">Books and peer-reviewed work on security, governance and machine learning.</p>
       </header>
+      <!-- Books (shown only when data.js → books has entries) -->
+      <div class="books-block" id="booksBlock" hidden>
+        <h3 class="group-title"><span class="group-ic" id="booksIc"></span>Books<span class="n" id="booksCount"></span></h3>
+        <div class="book-grid" id="bookGrid"></div>
+        <h3 class="group-title papers-title"><span class="group-ic" id="papersIc"></span>Research papers<span class="n" id="papersCount"></span></h3>
+      </div>
       <ol class="thread" id="pubThread"></ol>
     </section>
 
@@ -162,7 +183,7 @@
         <p class="section-sub">Recognition from school through KPMG.</p>
       </header>
       <div class="filters small" id="awardFilters" role="group" aria-label="Filter awards"></div>
-      <ol class="thread" id="awardThread"></ol>
+      <div class="award-groups" id="awardThread"></div>
     </section>
 
     <!-- VOLUNTEERING -->
@@ -175,52 +196,31 @@
       <ol class="thread" id="volThread"></ol>
     </section>
 
+    <!-- EXTRA-CURRICULARS -->
+    <section id="extracurriculars" class="section">
+      <header class="section-head reveal">
+        <p class="eyebrow mono">07 / extra-curriculars</p>
+        <h2>Beyond the day job</h2>
+        <p class="section-sub">Writing, building, hacking and staying fit outside of client work.</p>
+      </header>
+      <div class="xc-grid" id="xcGrid"></div>
+    </section>
+
     <!-- CONNECT -->
     <section id="connect" class="section">
       <header class="section-head reveal">
-        <p class="eyebrow mono">07 / connect</p>
+        <p class="eyebrow mono">08 / connect</p>
         <h2>Find me online</h2>
         <p class="section-sub">Same handle everywhere: <span class="mono hl">@7absec</span></p>
       </header>
       <div id="connectGroups" class="connect-groups"></div>
     </section>
 
-    <!-- LIVE THREAT-INTEL FEED (right rail, desktop only) -->
-    <aside class="webrail glass" id="intel" aria-labelledby="railTitle">
-      <div class="rail-head">
-        <div>
-          <p class="eyebrow mono">// threat intel</p>
-          <h3 id="railTitle">Live security feed</h3>
-        </div>
-        <div class="rail-actions">
-          <span class="live-badge mono"><span class="dot"></span>LIVE</span>
-          <button class="rail-hide" id="railToggle" aria-controls="intel" aria-expanded="true" aria-label="Hide security feed" title="Hide panel">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-          </button>
-        </div>
-      </div>
-      <div class="rail-tabs" role="tablist" aria-label="Feed">
-        <button role="tab" class="rail-tab" data-feed="kev" aria-selected="true" aria-controls="feedBody">Zero-days</button>
-        <button role="tab" class="rail-tab" data-feed="cve" aria-selected="false" aria-controls="feedBody">CVEs</button>
-        <button role="tab" class="rail-tab" data-feed="leaks" aria-selected="false" aria-controls="feedBody">Leaks</button>
-        <button role="tab" class="rail-tab" data-feed="news" aria-selected="false" aria-controls="feedBody">News</button>
-      </div>
-      <p class="rail-desc" id="feedDesc"></p>
-      <div class="rail-body" id="feedBody" role="tabpanel" aria-live="polite"></div>
-      <div class="rail-foot mono" id="feedFoot"></div>
-    </aside>
-    <button class="rail-open glass" id="railOpen" aria-controls="intel" aria-expanded="true" aria-label="Show security feed" title="Show live security feed">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
-      <span class="mono">Threat intel</span>
-    </button>
-
-    <footer class="footer">
-      <div class="wordart reveal" id="wordart" aria-hidden="true"></div>
-    </footer>
   </main>
 
-  <script src="assets/js/protect.js"></script>
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/app.js"></script>
+  <script src="assets/js/protect.js?v=3"></script>
+  <script src="assets/js/data.js?v=13"></script>
+  <script src="assets/js/badges.js?v=9"></script>
+  <script src="assets/js/app.js?v=14"></script>
 </body>
 </html>
