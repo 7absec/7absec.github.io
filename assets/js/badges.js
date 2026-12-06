@@ -3,8 +3,24 @@
    the "Update Credly badges" workflow refreshes it daily. */
 window.BADGES = {
   "profile": "https://www.credly.com/users/7absec",
-  "updated": "2026-12-02T04:06:03.156Z",
+  "updated": "2026-12-06T12:09:59.078Z",
   "items": [
+    {
+      "id": "790c7bbb-6f59-4de7-89f1-f5f59834bb82",
+      "name": "Claude Certified Developer - Professional",
+      "issuer": "Anthropic",
+      "issued": "2026-12-06",
+      "expires": "2027-12-06",
+      "image": "https://images.credly.com/size/220x220/images/85a28eb6-654c-4b2a-8940-e4b2ce807ff8/blob",
+      "url": "https://www.credly.com/badges/790c7bbb-6f59-4de7-89f1-f5f59834bb82/public_url",
+      "verifiedBy": "Credly",
+      "skills": [
+        "AI Agent Security",
+        "AI Incident Response",
+        "Agent Fleet Operations",
+        "Claude Reliability"
+      ]
+    },
     {
       "id": "b31414d7-21e6-433f-8891-112683044376",
       "name": "Claude Certified Associate - Foundations",
