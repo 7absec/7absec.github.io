@@ -3,16 +3,31 @@
    the "Update Credly badges" workflow refreshes it daily. */
 window.BADGES = {
   "profile": "https://www.credly.com/users/7absec",
-  "updated": "2026-12-06T12:09:59.078Z",
+  "updated": "2026-12-08T14:38:54.882Z",
   "items": [
     {
-      "id": "790c7bbb-6f59-4de7-89f1-f5f59834bb82",
+      "id": "e6160de8-a735-4b79-acbd-dd71fd42692e",
+      "name": "McKinsey.org Forward Program",
+      "issuer": "McKinsey.org",
+      "issued": "2026-12-07",
+      "expires": null,
+      "image": "https://images.credly.com/size/220x220/images/94f4180f-4139-4529-9cd1-c5ae95b12f5f/blob",
+      "url": "https://www.credly.com/badges/e6160de8-a735-4b79-acbd-dd71fd42692e/public_url",
+      "verifiedBy": "Credly",
+      "skills": [
+        "Digital Badge",
+        "McKinsey & Company",
+        "McKinsey.org"
+      ]
+    },
+    {
+      "id": "a657e69f-e51f-4685-855e-92cfbee73570",
       "name": "Claude Certified Developer - Professional",
       "issuer": "Anthropic",
       "issued": "2026-12-06",
       "expires": "2027-12-06",
       "image": "https://images.credly.com/size/220x220/images/85a28eb6-654c-4b2a-8940-e4b2ce807ff8/blob",
-      "url": "https://www.credly.com/badges/790c7bbb-6f59-4de7-89f1-f5f59834bb82/public_url",
+      "url": "https://www.credly.com/badges/a657e69f-e51f-4685-855e-92cfbee73570/public_url",
       "verifiedBy": "Credly",
       "skills": [
         "AI Agent Security",
