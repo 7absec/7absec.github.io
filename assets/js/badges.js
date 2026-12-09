@@ -3,7 +3,7 @@
    the "Update Credly badges" workflow refreshes it daily. */
 window.BADGES = {
   "profile": "https://www.credly.com/users/7absec",
-  "updated": "2026-12-08T14:38:54.882Z",
+  "updated": "2026-12-09T16:57:52.082Z",
   "items": [
     {
       "id": "e6160de8-a735-4b79-acbd-dd71fd42692e",
@@ -18,22 +18,6 @@ window.BADGES = {
         "Digital Badge",
         "McKinsey & Company",
         "McKinsey.org"
-      ]
-    },
-    {
-      "id": "a657e69f-e51f-4685-855e-92cfbee73570",
-      "name": "Claude Certified Developer - Professional",
-      "issuer": "Anthropic",
-      "issued": "2026-12-06",
-      "expires": "2027-12-06",
-      "image": "https://images.credly.com/size/220x220/images/85a28eb6-654c-4b2a-8940-e4b2ce807ff8/blob",
-      "url": "https://www.credly.com/badges/a657e69f-e51f-4685-855e-92cfbee73570/public_url",
-      "verifiedBy": "Credly",
-      "skills": [
-        "AI Agent Security",
-        "AI Incident Response",
-        "Agent Fleet Operations",
-        "Claude Reliability"
       ]
     },
     {
@@ -137,7 +121,7 @@ window.BADGES = {
     },
     {
       "id": "4fbf8b5c-52dc-4b83-b90c-ab9ce11031ef",
-      "name": "Certified Partner Specialist Gemini Enterprise Agent Development",
+      "name": "Certified partner specialist Gemini Agent development",
       "issuer": "Google Cloud",
       "issued": "2026-06-23",
       "expires": "2026-12-23",
@@ -147,7 +131,7 @@ window.BADGES = {
       "skills": [
         "Agent Development Kit",
         "Agents",
-        "Gemini Enterprise",
+        "Gemini",
         "Memory Management"
       ]
     },
@@ -248,7 +232,7 @@ window.BADGES = {
     },
     {
       "id": "0e4978de-5f7d-40e1-a1db-ee2180da2663",
-      "name": "Certified Partner Specialist Gemini Enterprise Deployment",
+      "name": "Certified partner specialist Gemini deployment",
       "issuer": "Google Cloud",
       "issued": "2026-06-16",
       "expires": "2026-12-16",
@@ -258,7 +242,7 @@ window.BADGES = {
       "skills": [
         "Agent development",
         "Agents",
-        "Gemini Enterprise",
+        "Gemini",
         "Software Development"
       ]
     },
