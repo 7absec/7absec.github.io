@@ -3,7 +3,7 @@
    the "Update Credly badges" workflow refreshes it daily. */
 window.BADGES = {
   "profile": "https://www.credly.com/users/7absec",
-  "updated": "2026-12-09T16:57:52.082Z",
+  "updated": "2026-12-11T19:48:11.004Z",
   "items": [
     {
       "id": "e6160de8-a735-4b79-acbd-dd71fd42692e",
@@ -125,7 +125,7 @@ window.BADGES = {
       "issuer": "Google Cloud",
       "issued": "2026-06-23",
       "expires": "2026-12-23",
-      "image": "https://images.credly.com/size/220x220/images/73e93208-0df3-435d-b58c-07c8ee6019d9/blob",
+      "image": "https://images.credly.com/size/220x220/images/28f0d4be-50e2-4d1d-99d3-603e559f7440/blob",
       "url": "https://www.credly.com/badges/4fbf8b5c-52dc-4b83-b90c-ab9ce11031ef/public_url",
       "verifiedBy": "Credly",
       "skills": [
@@ -232,11 +232,11 @@ window.BADGES = {
     },
     {
       "id": "0e4978de-5f7d-40e1-a1db-ee2180da2663",
-      "name": "Certified partner specialist Gemini deployment",
+      "name": "Certified Partner Specialist Gemini Deployment",
       "issuer": "Google Cloud",
       "issued": "2026-06-16",
       "expires": "2026-12-16",
-      "image": "https://images.credly.com/size/220x220/images/f874c419-9e95-4db2-85f9-4e45b89833f5/blob",
+      "image": "https://images.credly.com/size/220x220/images/44bd72a6-e2dd-41f6-aa47-01e904f6fc3b/blob",
       "url": "https://www.credly.com/badges/0e4978de-5f7d-40e1-a1db-ee2180da2663/public_url",
       "verifiedBy": "Credly",
       "skills": [
